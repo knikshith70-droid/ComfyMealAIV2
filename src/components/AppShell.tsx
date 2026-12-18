@@ -1,17 +1,17 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useAuth } from "../lib/auth";
 import { useI18n, LANGUAGES, type Lang } from "../lib/i18n";
 import { useNav } from "../lib/nav";
 import { Logo, Wordmark } from "./Logo";
 import { Sidebar } from "./Sidebar";
 import { AppTour, hasSeenAppTour, markAppTourSeen } from "./AppTour";
-import { DashboardPage } from "../pages/DashboardPage";
-import { GeneratePage } from "../pages/GeneratePage";
-import { SavedRecipesPage } from "../pages/SavedRecipesPage";
-import { RecentRecipesPage } from "../pages/RecentRecipesPage";
-import { MealPlanPage } from "../pages/MealPlanPage";
-import { LanguageSettingsPage } from "../pages/LanguageSettingsPage";
-import { AccountSettingsPage } from "../pages/AccountSettingsPage";
+const DashboardPage = lazy(() => import("../pages/DashboardPage").then((m) => ({ default: m.DashboardPage })));
+const GeneratePage = lazy(() => import("../pages/GeneratePage").then((m) => ({ default: m.GeneratePage })));
+const SavedRecipesPage = lazy(() => import("../pages/SavedRecipesPage").then((m) => ({ default: m.SavedRecipesPage })));
+const RecentRecipesPage = lazy(() => import("../pages/RecentRecipesPage").then((m) => ({ default: m.RecentRecipesPage })));
+const MealPlanPage = lazy(() => import("../pages/MealPlanPage").then((m) => ({ default: m.MealPlanPage })));
+const LanguageSettingsPage = lazy(() => import("../pages/LanguageSettingsPage").then((m) => ({ default: m.LanguageSettingsPage })));
+const AccountSettingsPage = lazy(() => import("../pages/AccountSettingsPage").then((m) => ({ default: m.AccountSettingsPage })));
 import type { Profile } from "../lib/supabase";
 import { Globe, Menu, Check } from "lucide-react";
 
@@ -146,7 +146,7 @@ export function AppShell({ profile: rawProfile }: Props) {
 
       {/* Page content */}
       <main className="flex-1">
-        <PageContent />
+        <Suspense fallback={<div className="flex min-h-[40vh] items-center justify-center" role="status" aria-live="polite"><span className="text-sm muted">Loading your workspace…</span></div>}><PageContent /></Suspense>
       </main>
 
       {/* Sidebar drawer */}
